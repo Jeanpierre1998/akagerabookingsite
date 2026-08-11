@@ -1,0 +1,949 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Activities | Akagera National Park Booking Trip</title>
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f7f2;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        header {
+            background-color: #173b24;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            min-height: 75px;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+
+            background-color: #d9a441;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+        }
+
+        .logo-text h2 {
+            font-size: 20px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #d9a441;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+
+            padding: 10px 14px;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #d9a441;
+            color: #173b24;
+        }
+
+        .book-button {
+            background-color: #d9a441;
+            color: #173b24 !important;
+            font-weight: bold;
+        }
+
+        /* =========================
+           PAGE HERO
+        ========================== */
+
+        .page-hero {
+            min-height: 380px;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+        }
+
+        .page-hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .page-hero h1 span {
+            color: #d9a441;
+        }
+
+        .page-hero p {
+            font-size: 18px;
+        }
+
+        /* =========================
+           ACTIVITIES
+        ========================== */
+
+        .section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            color: #173b24;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .activities-grid {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 28px;
+        }
+
+        .activity-card {
+            background-color: white;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.1);
+
+            transition: 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .activity-card img {
+            width: 100%;
+            height: 220px;
+
+            object-fit: cover;
+        }
+
+        .activity-content {
+            padding: 25px;
+        }
+
+        .activity-content h3 {
+            color: #173b24;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .activity-content p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .activity-price {
+            color: #a77b16;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .activity-button {
+            display: inline-block;
+
+            padding: 10px 18px;
+
+            background-color: #173b24;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            font-size: 14px;
+        }
+
+        .activity-button:hover {
+            background-color: #d9a441;
+            color: #173b24;
+        }
+
+        /* =========================
+           TIPS SECTION
+        ========================== */
+
+        .tips-section {
+            background-color: #e8eee5;
+        }
+
+        .tips {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .tip {
+            background-color: white;
+
+            padding: 25px;
+
+            border-left: 5px solid #d9a441;
+
+            border-radius: 6px;
+
+            box-shadow:
+                0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        .tip h3 {
+            color: #173b24;
+            margin-bottom: 8px;
+        }
+
+        .tip p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CTA
+        ========================== */
+
+        .cta {
+            background-color: #173b24;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 65px 20px;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #ddd;
+        }
+
+        .cta a {
+            display: inline-block;
+
+            background-color: #d9a441;
+
+            color: #173b24;
+
+            padding: 14px 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            border-radius: 6px;
+        }
+
+        .cta a:hover {
+            background-color: white;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background-color: #0c2114;
+
+            color: white;
+
+            padding: 40px 8% 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: #d9a441;
+            margin-bottom: 15px;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #ccc;
+
+            font-size: 14px;
+
+            text-decoration: none;
+
+            display: block;
+
+            margin-bottom: 8px;
+        }
+
+        .footer-column a:hover {
+            color: #d9a441;
+        }
+
+        .copyright {
+            text-align: center;
+
+            border-top:
+                1px solid #31523a;
+
+            margin-top: 30px;
+
+            padding-top: 20px;
+
+            color: #aaa;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tips {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero h1 {
+                font-size: 35px;
+            }
+
+            nav ul li a {
+                padding: 7px 8px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🦁
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>AKAGERA</h2>
+
+                    <p>NATIONAL PARK</p>
+
+                </div>
+
+            </div>
+
+
+            <nav>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="activities.html"
+                           class="active">
+                            Activities
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="booking.html"
+                           class="book-button">
+                            Book a Trip
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="my-booking.html">
+                            My Booking
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="page-hero">
+
+        <div>
+
+            <h1>
+                Park <span>Activities</span>
+            </h1>
+
+            <p>
+                Choose an experience for your Akagera adventure.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACTIVITIES
+    ========================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>Explore Our Activities</h2>
+
+            <p>
+                Discover exciting experiences that can make your
+                visit to Akagera National Park unforgettable.
+            </p>
+
+        </div>
+
+
+        <div class="activities-grid">
+
+
+            <!-- SAFARI -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80"
+                    alt="Wildlife Safari">
+
+                <div class="activity-content">
+
+                    <h3>Wildlife Safari</h3>
+
+                    <p>
+                        Explore the park's savannah environment and
+                        discover wildlife during a guided safari.
+                    </p>
+
+                    <div class="activity-price">
+                        From 30,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Safari
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOAT -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80"
+                    alt="Boat Trip">
+
+                <div class="activity-content">
+
+                    <h3>Boat Trip</h3>
+
+                    <p>
+                        Enjoy a relaxing boat experience while
+                        exploring the beautiful lake environment.
+                    </p>
+
+                    <div class="activity-price">
+                        From 15,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Boat Trip
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- BIRD WATCHING -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=800&q=80"
+                    alt="Bird Watching">
+
+                <div class="activity-content">
+
+                    <h3>Bird Watching</h3>
+
+                    <p>
+                        Observe beautiful bird species while
+                        discovering the natural environment.
+                    </p>
+
+                    <div class="activity-price">
+                        From 10,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Bird Watching
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- NATURE WALK -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80"
+                    alt="Nature Walk">
+
+                <div class="activity-content">
+
+                    <h3>Nature Walk</h3>
+
+                    <p>
+                        Experience the peaceful side of Akagera
+                        through an enjoyable nature walk.
+                    </p>
+
+                    <div class="activity-price">
+                        From 8,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Nature Walk
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHOTOGRAPHY -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=800&q=80"
+                    alt="Wildlife Photography">
+
+                <div class="activity-content">
+
+                    <h3>Wildlife Photography</h3>
+
+                    <p>
+                        Capture memorable moments and beautiful
+                        wildlife scenes during your visit.
+                    </p>
+
+                    <div class="activity-price">
+                        From 12,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Photography
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FAMILY TOUR -->
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=800&q=80"
+                    alt="Family Tour">
+
+                <div class="activity-content">
+
+                    <h3>Family Tour</h3>
+
+                    <p>
+                        Enjoy a family-friendly adventure and
+                        explore the beauty of Akagera together.
+                    </p>
+
+                    <div class="activity-price">
+                        From 25,000 RWF
+                    </div>
+
+                    <a href="booking.html"
+                       class="activity-button">
+                        Book Family Tour
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         VISITOR TIPS
+    ========================== -->
+
+    <section class="section tips-section">
+
+        <div class="section-title">
+
+            <h2>Visitor Tips</h2>
+
+            <p>
+                A few things to consider when planning your trip.
+            </p>
+
+        </div>
+
+
+        <div class="tips">
+
+            <div class="tip">
+
+                <h3>Plan Early</h3>
+
+                <p>
+                    Make your booking early so that you can
+                    organize your activities and accommodation.
+                </p>
+
+            </div>
+
+
+            <div class="tip">
+
+                <h3>Choose Your Activities</h3>
+
+                <p>
+                    Select activities that match your interests
+                    and available time.
+                </p>
+
+            </div>
+
+
+            <div class="tip">
+
+                <h3>Respect Wildlife</h3>
+
+                <p>
+                    Follow park guidelines and maintain a safe
+                    distance from wildlife.
+                </p>
+
+            </div>
+
+
+            <div class="tip">
+
+                <h3>Prepare for the Trip</h3>
+
+                <p>
+                    Carry suitable clothing, water and other
+                    personal items needed for your adventure.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+        <h2>Choose Your Adventure</h2>
+
+        <p>
+            Select your preferred activity and continue to
+            our booking form.
+        </p>
+
+        <a href="booking.html">
+            Book Your Trip
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+
+                <h3>Akagera National Park</h3>
+
+                <p>
+                    Your gateway to an unforgettable wildlife
+                    adventure in Rwanda.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="activities.html">Activities</a>
+
+                <a href="booking.html">Book a Trip</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>Rwanda</p>
+
+                <p>Akagera National Park</p>
+
+                <p>Email: info@akageratrip.com</p>
+
+                <p>Phone: +250 781 808 409</p><br>
+	 <h2>WhatsApp</h2>
+            <a
+                class="contact-btn whatsapp-btn"
+                href="https://wa.me/250781808409"
+                target="_blank">
+
+                💬 Chat on WhatsApp
+
+            </a>
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 Akagera National Park Booking Trip.
+                All Rights Reserved.<br> 
+				<b>MANIRAFASHA Jean Pierre 8052-2025-2026</b>
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <script>
+
+        window.addEventListener("load", function () {
+
+            console.log(
+                "Akagera Activities page loaded successfully."
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

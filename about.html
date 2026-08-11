@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Akagera | Akagera National Park Booking Trip</title>
+
+    <style>
+
+        /* =========================
+           GENERAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f7f2;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        header {
+            background-color: #173b24;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #d9a441;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text h2 {
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #d9a441;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #d9a441;
+            color: #173b24;
+        }
+
+        .book-button {
+            background-color: #d9a441;
+            color: #173b24 !important;
+            font-weight: bold;
+        }
+
+        /* =========================
+           PAGE HERO
+        ========================== */
+
+        .page-hero {
+            min-height: 380px;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                url("https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .page-hero-content h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .page-hero-content h1 span {
+            color: #d9a441;
+        }
+
+        .page-hero-content p {
+            font-size: 18px;
+        }
+
+        /* =========================
+           CONTENT
+        ========================== */
+
+        .section {
+            padding: 70px 8%;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .about-text h2 {
+            color: #173b24;
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           INFORMATION CARDS
+        ========================== */
+
+        .info-section {
+            background-color: #e8eee5;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #173b24;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .info-grid {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .info-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .info-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #173b24;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CTA
+        ========================== */
+
+        .cta {
+            background-color: #173b24;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .cta h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #ddd;
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 14px 30px;
+            background-color: #d9a441;
+            color: #173b24;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .cta a:hover {
+            background-color: white;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background-color: #0c2114;
+            color: white;
+            padding: 40px 8% 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: #d9a441;
+            margin-bottom: 15px;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #ccc;
+            font-size: 14px;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-column a:hover {
+            color: #d9a441;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #31523a;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .page-hero-content h1 {
+                font-size: 34px;
+            }
+
+            nav ul li a {
+                padding: 7px 8px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🦁
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>AKAGERA</h2>
+                    <p>NATIONAL PARK</p>
+
+                </div>
+
+            </div>
+
+
+            <nav>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html" class="active">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="activities.html">
+                            Activities
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="booking.html" class="book-button">
+                            Book a Trip
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="my-booking.html">
+                            My Booking
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <section class="page-hero">
+
+        <div class="page-hero-content">
+
+            <h1>
+                About <span>Akagera</span>
+            </h1>
+
+            <p>
+                Discover the park, its wildlife and its natural beauty.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="content-container">
+
+            <div class="about-grid">
+
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519659528534-7fd733a832a0?auto=format&fit=crop&w=900&q=80"
+                        alt="Akagera National Park landscape">
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <h2>About Akagera National Park</h2>
+
+                    <p>
+                        Akagera National Park is one of Rwanda's important
+                        protected wildlife areas. It is located in the
+                        eastern part of Rwanda and is known for its
+                        beautiful savannah landscapes, lakes and diverse
+                        wildlife.
+                    </p>
+
+                    <p>
+                        Visitors can enjoy exciting wildlife experiences,
+                        beautiful scenery and a variety of outdoor
+                        activities.
+                    </p>
+
+                    <p>
+                        The park provides an excellent destination for
+                        visitors who want to explore nature and experience
+                        Rwanda's wildlife.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PARK INFORMATION
+    ========================== -->
+
+    <section class="section info-section">
+
+        <div class="section-title">
+
+            <h2>Why Visit Akagera?</h2>
+
+            <p>
+                Akagera provides visitors with different opportunities
+                to explore nature and enjoy wildlife.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🐘
+                </div>
+
+                <h3>Wildlife</h3>
+
+                <p>
+                    Discover a variety of wildlife species during
+                    your safari experience.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🌊
+                </div>
+
+                <h3>Lakes & Landscapes</h3>
+
+                <p>
+                    Enjoy beautiful lakes, savannahs and breathtaking
+                    natural landscapes.
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🌿
+                </div>
+
+                <h3>Nature</h3>
+
+                <p>
+                    Experience a peaceful natural environment while
+                    exploring Rwanda's protected wildlife area.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION
+    ========================== -->
+
+    <section class="cta">
+
+        <h2>Plan Your Akagera Adventure</h2>
+
+        <p>
+            Choose your activities and create an unforgettable
+            trip to Akagera National Park.
+        </p>
+
+        <a href="booking.html">
+            Start Your Booking
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+
+                <h3>Akagera National Park</h3>
+
+                <p>
+                    Your gateway to an unforgettable wildlife
+                    adventure in Rwanda.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="activities.html">Activities</a>
+                <a href="booking.html">Book a Trip</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>Rwanda</p>
+                <p>Akagera National Park</p>
+                <p>Email: info@akageratrip.com</p>
+                <p>Phone: +250 781 808 409</p>
+						
+					 <h2>WhatsApp</h2>
+            <a
+                class="contact-btn whatsapp-btn"
+                href="https://wa.me/250781808409"
+                target="_blank">
+
+                💬 Chat on WhatsApp
+
+            </a>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 Akagera National Park Booking Trip.
+                All Rights Reserved.<br> 
+				<b>MANIRAFASHA Jean Pierre 8052-2025-2026</b>
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- INTERNAL JAVASCRIPT -->
+
+    <script>
+
+        console.log("Akagera About page loaded successfully."); 
+    </script>
+
+</body>
+</html>
